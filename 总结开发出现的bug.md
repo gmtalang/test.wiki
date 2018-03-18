@@ -11,3 +11,6 @@
 *     options.encoding="UTF-8"
 * }//解决编码GBK不可以映射字符的问题
 * ////////////////////////////////////////////
+## 2.Android studio中有个别文件没有在git中无法提交
+在版本控制version control标签中会出现没有添加进的文件，然后右键
+点击add to vcs中就可以
