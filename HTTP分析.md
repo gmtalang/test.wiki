@@ -18,3 +18,12 @@
 * --BbC04y--
 * --AaB03x--
 `
+### 2.transfer encoding and chunk
+`* GET /new_products.html HTTP/1.1
+* Host: www.joes-hardware.com
+* User-Agent: Mozilla/4.61 [en] (WinNT; I)
+* TE: trailers, chunked`
+
+`HTTP/1.1 200 OK
+Transfer-Encoding: chunked
+Server: Apache/3.0`
