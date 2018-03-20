@@ -19,7 +19,7 @@
 * position取值为 [-Infinity,-1) -> 页面不可见
 * position取值为(1,+Infinity] -> 页面不可见
 * position取值为[-1,1] -> 于可见状态区间
-* 3.fragment的懒加载（视图可见与否的情况的问题）
+### * 3.fragment的懒加载（视图可见与否的情况的问题）
 * 由于ViewPager默认加载2个fragment，为了降低内存，在视图可见的时候再去加载网络的东西
 * 我们可以经过测试发现setUserVisibleHint的调用要优先于onCreate()
 *   onStart（）里面我们调用getUserVisibleHint()来判断是否可见然后去加载（这种方式用于UI更新）
