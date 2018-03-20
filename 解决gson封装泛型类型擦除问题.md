@@ -1,4 +1,6 @@
-* public class Result<DATA_TYPE> {
+*参考
+* http://blog.csdn.net/briblue/article/details/76736356
+*  public class Result<DATA_TYPE> {
 *      private int code;
 *     private String message;
 *      private DATA_TYPE data;
