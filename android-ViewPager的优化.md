@@ -22,7 +22,8 @@
 * 3.fragment的懒加载（视图可见与否的情况的问题）
 * 由于ViewPager默认加载2个fragment，为了降低内存，在视图可见的时候再去加载网络的东西
 * 我们可以经过测试发现setUserVisibleHint的调用要优先于onCreate()
-*   onStart（）里面我们调用getUserVisibleHint()来判断是否可见然后去加载
+*   onStart（）里面我们调用getUserVisibleHint()来判断是否可见然后去加载（这种方式用于UI更新）
+* setUserVisibleHint（）里面操作的时候（适用于没有进行UI更新）
 
 
 
