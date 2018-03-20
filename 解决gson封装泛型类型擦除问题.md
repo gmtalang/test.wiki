@@ -44,3 +44,65 @@
 * <? super T> 被称作有下限的通配符。
 
 * 结论：类型擦除的时候，如果T没有指定的上限，那么擦除后的类型为基类Object；如果T指定的有上限，那么类型擦除后就是该上限的类型
+
+* 通过**反射我们**可以解决如下问题：
+![](http://img.blog.csdn.net/20170805222124142?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvYnJpYmx1ZQ==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+* 正常情况下，因为泛型的限制，编译器不让最后一行代码编译通过，因为类似不匹配，但是，基于对类型擦除的了解，利用反射，我们可以绕过这个限制。
+
+* public interface List<E> extends Collection<E>{
+
+*      boolean add(E e);
+* }
+
+* * 上面是 List 和其中的 add() 方法的源码定义。
+
+* * 因为 E 代表任意的类型，所以类型擦除时，add 方法其实等同于
+
+* * boolean add(Object obj);
+* 那么，利用反射，我们绕过编译器去调用 add 方法。
+
+* public class ToolTest {
+
+
+*     public static void main(String[] args) {
+*         List<Integer> ls = new ArrayList<>();
+*         ls.add(23);
+* //      ls.add("text");
+*         try {
+*             Method method = ls.getClass().getDeclaredMethod("add",Object.class);
+
+
+*             method.invoke(ls,"test");
+*             method.invoke(ls,42.9f);
+*         } catch (NoSuchMethodException e) {
+*             // TODO Auto-generated catch block
+*             e.printStackTrace();
+*         } catch (SecurityException e) {
+*             // TODO Auto-generated catch block
+*             e.printStackTrace();
+*         } catch (IllegalAccessException e) {
+*             // TODO Auto-generated catch block
+*             e.printStackTrace();
+*         } catch (IllegalArgumentException e) {
+*             // TODO Auto-generated catch block
+*             e.printStackTrace();
+*         } catch (InvocationTargetException e) {
+*             // TODO Auto-generated catch block
+*             e.printStackTrace();
+*         }
+
+*         for ( Object o: ls){
+*             System.out.println(o);
+*         }
+
+*     }
+
+* }
+
+* 打印结果是：
+
+* 23
+* test
+* 42.9
+
+* 可以看到，利用类型擦除的原理，用反射的手段就绕过了正常开发中编译器不允许的操作限制。
