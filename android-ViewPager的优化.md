@@ -24,6 +24,6 @@
 * 我们可以经过测试发现setUserVisibleHint的调用要优先于onCreate()
 *   onStart（）里面我们调用getUserVisibleHint()来判断是否可见然后去加载（这种方式用于UI更新）
 * setUserVisibleHint（）里面操作的时候（适用于没有进行UI更新）
-
+### 4.在Viewpager中Fragment生命周期的管理
 
 
