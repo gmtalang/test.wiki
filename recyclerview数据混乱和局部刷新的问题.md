@@ -17,3 +17,4 @@
 * 实际上RecyclerView做局部刷新是非常容易的，其实就是使用好带payload参数的这个notifyItemRangeChanged方法，
 * 以及override带payload的这个onBindViewHolder方法，在onBindViewHolder中去刷新你想更新的控件即可，
 * 并非是网上传闻的那些原因，当然此处爬坑时间之长，也可能跟选用开源控件不当有关。
+![](http://f.wetest.qq.com/gqop/10000/20000/LabImage_a0806e8721ddd8ced67c0ec508ae2dbd.png)
