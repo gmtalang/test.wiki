@@ -200,3 +200,8 @@
 *          at android.app.Activity.onBackPressed(Activity.java:2503)
 * 这是因为返回的时候FragmentManager找不到对应的container了.
 * 所以应该避免这种做法, 尽量把fragment加进parent的根布局里, 而不是某个动态添加的布局
+
+**Fragment里面调用getActivity()报null**
+* 看友盟的错误日志发现又出现了NullPointerException,然后去看代码,发现只有是上下文有空的可能,但是因为以前已经发生过这种情况所以上下文我都是在创建Fragment对象的时候从Activity里面传过来的,而且我测试了多次,没有问题,然后在网上找资料发现很多getActivity()为空的情况,发现我忽略了一个问题就是:如果app长时间在后台运行，再次进入app的时候可能会出现crash，Activity可能被系统回收然后重建,但是Fragment不会随着Activity的回收而被回收,创建的Fragment会被保存到Bundle里面,从而导致Fragment丢失对于的Activity.
+
+*       为了解决这个问题我想到一个解决办法就是当Activity销毁的时候绑定的Fragmetn同时销毁,在Activity里面重写onSaveInstanceState方法,并注释掉super.onSaveInstanceState(outState),让Activity不保存Fragment的状态.
