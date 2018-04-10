@@ -22,3 +22,17 @@ BitmapProcess针对图片的处理
  
 
 以上概念的称呼在不同图片缓存中可能不同，比如 Displayer 在 ImageLoader 中叫做 ImageAware，在 Picasso 和 Glide 中叫做 Target。
+**遇到的问题：** 
+
+  * MyImageLoader.getInstance(mContext).loadImage(holder.birthImg, cvb.getBirthcardImg());
+
+*  dd = MyImageLoader.getInstance(mContext).getImage(cvb.getBirthcardImg());
+*     在listview 的adapter中，第一次进入列表的时候，dd获取到的值是空的，但当你刷新列表的时候dd却能正常获取到。我发现只有当列表重新 刷新后调用getImage才能获取到你想要的值，否则你获取到的只是空值。
+***  解决办法：**
+*      当 dd 获取的值是空的时候，我们需要去重新刷新一次列表
+*             if (dd == null) {
+*                 notifyDataSetChanged();
+*             }
+
+*             dd = MyImageLoader.getInstance(mContext).getImage(cvb.getBirthcardImg());
+
