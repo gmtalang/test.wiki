@@ -17,3 +17,6 @@
 * 举个例子：
 * 1 : Camera 把视频采集的内容交给 SurfaceView, 就变成了照相机。
 * 2：Camera 把视频采集的内容交给 SurfaceTexture， SurfaceTexture 在对内容做个美颜， 然后SurfaceTexture 再把内容交给 SurfaceView， 就变成了美图秀秀。
+
+
+https://blog.csdn.net/yanzi1225627/article/details/33313707
