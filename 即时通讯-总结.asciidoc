@@ -1,1 +1,2 @@
 1.消息发送失败，该消息5分钟之内需要重新发送，如果5分钟内依然失败则从重发消息队列里面删除消息  DelayQueue https://blog.csdn.net/hnhygkx/article/details/78062959
+2.android崩溃日志上报 https://blog.csdn.net/lzq520210/article/details/73826254  
