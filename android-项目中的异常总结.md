@@ -22,3 +22,4 @@
 * https://blog.csdn.net/lmj623565791/article/details/72859156
 ### * 8.UI性能卡顿
 * https://blog.csdn.net/lmj623565791/article/details/58626355
+* Looper
