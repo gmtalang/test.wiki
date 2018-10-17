@@ -17,3 +17,6 @@
 *   如果你的activity还有fragment还是可能会出现问题，比如出现id无法找到的问题。这个主要原因是因为activity保存了一份fragment的状态，解决方法也很简单可以直接在BaseActivity中重写onSaveInstanceState方法不做任何实现。
 ### * 字符串转换成整数
 * https://blog.csdn.net/ouyangyanlan/article/details/72897779
+
+### * Android 7.0 行为变更 通过FileProvider在应用间共享文件
+* https://blog.csdn.net/lmj623565791/article/details/72859156
